@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.H.A.D.O.W. · BRUTAL SELF-ASSESSMENT</title>
+<style>
+:root{
+  --bg:#05080a; --panel:#0a1014; --line:#16302a;
+  --p:#6ef2a3; --p-dim:#3f8f63; --p-faint:#1d4433;
+  --amber:#f0b24a; --red:#e0574f;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","IBM Plex Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--p); font-family:var(--mono);
+  font-size:14px; line-height:1.65; letter-spacing:.02em;
+  padding:0 0 120px;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:9999;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply; opacity:.5;
+}
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:9998;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+
+/* ---------- BOOT ---------- */
+#boot{position:fixed;inset:0;background:var(--bg);z-index:10000;padding:12vh 6vw;font-size:13px}
+#boot .line{white-space:pre-wrap;opacity:0}
+#boot .line.on{opacity:1}
+#boot .skip{position:absolute;bottom:6vh;left:6vw;color:var(--p-dim);cursor:pointer;border:1px solid var(--line);padding:6px 12px}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--p);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- HEADER ---------- */
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0a1014,#05080a);position:sticky;top:0;z-index:60}
+.brand{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;padding:14px 0 8px}
+.brand h1{margin:0;font-size:15px;letter-spacing:.32em;font-weight:600}
+.brand .v{color:var(--p-dim);font-size:11px;letter-spacing:.18em}
+.tabs{display:flex;gap:6px;padding-bottom:10px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--line);color:var(--p-dim);font-family:inherit;font-size:11px;
+  letter-spacing:.16em;padding:6px 14px;cursor:pointer}
+.tab.active{color:var(--bg);background:var(--p);border-color:var(--p)}
+.statusbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  border-top:1px solid var(--line);padding:7px 0;font-size:11px;color:var(--p-dim);letter-spacing:.12em}
+.statusbar b{color:var(--p);font-weight:600}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button{background:transparent;border:1px solid var(--line);color:var(--p-dim);font-family:inherit;
+  font-size:10px;letter-spacing:.14em;padding:5px 10px;cursor:pointer}
+.acts button:hover{color:var(--p);border-color:var(--p-dim)}
+#saved{color:var(--p-faint)}
+#saved.flash{color:var(--p)}
+
+/* ---------- MODULES ---------- */
+section{margin:34px 0;border:1px solid var(--line);background:var(--panel)}
+.sechead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding:11px 16px;background:#08110d}
+.sechead .id{font-size:11px;color:var(--p-dim);letter-spacing:.26em}
+.sechead h2{margin:0;font-size:13px;letter-spacing:.22em;font-weight:600}
+.sechead .dscore{font-size:12px;color:var(--p-dim);letter-spacing:.12em}
+.sechead .dscore b{color:var(--p)}
+.secbody{padding:16px}
+.note{color:var(--p-dim);font-size:12px;margin:0 0 14px;border-left:2px solid var(--p-faint);padding-left:10px}
+
+.item{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;
+  padding:11px 0;border-bottom:1px dotted var(--p-faint)}
+.item:last-child{border-bottom:none}
+.item .txt{flex:1 1 340px;font-size:13px}
+.item .txt .n{color:var(--p-dim);margin-right:8px}
+.scale{display:flex;gap:4px}
+.scale button{width:32px;height:30px;background:transparent;border:1px solid var(--line);color:var(--p-dim);
+  font-family:inherit;font-size:12px;cursor:pointer}
+.scale button:hover{border-color:var(--p-dim)}
+.scale button.on{background:var(--p);border-color:var(--p);color:var(--bg);font-weight:700}
+
+.probe{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.probe .lbl{font-size:11px;letter-spacing:.2em;color:var(--amber);margin-bottom:10px}
+.q{margin:0 0 14px}
+.q p{margin:0 0 6px;font-size:13px}
+.q p::before{content:"> ";color:var(--p-dim)}
+textarea,input[type=text],input[type=date]{
+  width:100%;background:#040707;border:1px solid var(--line);color:var(--p);font-family:inherit;
+  font-size:13px;padding:8px 10px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--p-dim);box-shadow:0 0 0 1px var(--p-faint)}
+textarea{min-height:64px}
+
+/* ---------- TABLES ---------- */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--p-dim);font-weight:500;letter-spacing:.14em;font-size:10px;
+  border-bottom:1px solid var(--line);padding:8px 6px}
+td{border-bottom:1px dotted var(--p-faint);padding:5px 6px;vertical-align:middle}
+td input{border-color:transparent;background:transparent;padding:5px 6px}
+td input:hover{border-color:var(--line)}
+.metric{color:var(--p);opacity:.85}
+
+/* ---------- SCORECARD ---------- */
+.bar{height:6px;background:#08110d;border:1px solid var(--line);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--p);display:block}
+.bar i.low{background:var(--red)} .bar i.mid{background:var(--amber)}
+.total{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;
+  border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.total .big{font-size:30px;letter-spacing:.06em}
+.total .delta{font-size:12px;color:var(--p-dim)}
+.band{margin-top:14px;border:1px solid var(--line);padding:12px;font-size:12px;color:var(--p-dim)}
+.band b{color:var(--p);letter-spacing:.14em}
+.constraint{border:1px solid var(--amber);padding:12px;margin-bottom:16px;font-size:12px;color:var(--amber)}
+.constraint b{color:var(--p)}
+.decl p{font-size:13px;margin:0 0 6px}
+.sig{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.sig>div{flex:1 1 200px}
+.sig label{display:block;font-size:10px;letter-spacing:.18em;color:var(--p-dim);margin-bottom:5px}
+footer{color:var(--p-faint);font-size:11px;text-align:center;padding:28px 0;letter-spacing:.14em}
+
+@media print{
+  body{background:#fff;color:#111}
+  body::before,body::after,#boot,.acts,.tabs{display:none!important}
+  header{position:static;background:#fff}
+  section{border-color:#bbb;background:#fff;break-inside:avoid}
+  .sechead{background:#f2f2f2;border-color:#bbb}
+  .scale button{border-color:#bbb;color:#666}
+  .scale button.on{background:#111;color:#fff;border-color:#111}
+  textarea,input{border-color:#ccc;background:#fff;color:#111}
+  .note,.sechead .id,th{color:#555}
+}
+</style>
+</head>
+<body>
+
+<div id="boot">
+  <div class="line" data-d="0">S.H.A.D.O.W. TERMINAL v1.0 · DIAGNOSTIC SUITE</div>
+  <div class="line" data-d="220">> mounting subject profile ........... OK</div>
+  <div class="line" data-d="440">> loading module set [00-08] ........ OK</div>
+  <div class="line" data-d="640">> disabling flattery subroutines .... OK</div>
+  <div class="line" data-d="860">> WARNING: output accuracy is bounded by input honesty</div>
+  <div class="line" data-d="1120">> begin session<span class="cursor"></span></div>
+  <div class="skip" onclick="killBoot()">[ ENTER ]</div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <h1>S.H.A.D.O.W. · BRUTAL SELF-ASSESSMENT</h1>
+      <span class="v">MODULE 00-08 // REV 1.0</span>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="statusbar">
+      <span>COMPOSITE <b id="hdrScore">000</b> / 280 · <b id="hdrPct">0%</b> · <span id="hdrBand">UNSCORED</span></span>
+      <span class="acts">
+        <span id="saved">IDLE</span>
+        <button onclick="window.print()">PRINT / PDF</button>
+        <button onclick="exportJSON()">EXPORT</button>
+        <button onclick="document.getElementById('imp').click()">IMPORT</button>
+        <button onclick="wipe()">WIPE SESSION</button>
+      </span>
+    </div>
+  </div>
+</header>
+<input type="file" id="imp" accept="application/json" style="display:none" onchange="importJSON(this)">
+
+<div class="wrap" id="app"></div>
+
+<footer>HONEST INPUT OR NO OUTPUT · RE-RUN AT DAY 030 AND DAY 060</footer>
+
+<script>
+/* ============ STORAGE ============ */
+const mem={};
+const Store={
+  async get(k){
+    try{ if(window.storage){const r=await window.storage.get(k); return r?r.value:null;} }catch(e){}
+    try{ return localStorage.getItem(k); }catch(e){ return mem[k]??null; }
+  },
+  async set(k,v){
+    try{ if(window.storage){ await window.storage.set(k,v); return; } }catch(e){}
+    try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; }
+  }
+};
+const KEY=s=>"shadow.assess.v1."+s;
+
+/* ============ CONTENT ============ */
+const BASELINE=[
+ ["Height (cm)"],["Body mass (kg)"],["Waist at navel (cm)"],["Chest (cm)"],
+ ["Resting heart rate"],["Sleep, 7-day average (h)"],["Net worth (assets minus debts)"],
+ ["Total debt + highest interest rate"],["Monthly income, after tax"],["Monthly fixed obligations"],
+ ["Cash runway if income stopped (months)"],["Screen time, 7-day daily average"],
+ ["Sessions trained, last 30 days"],["Alcohol units, last 7 days"],
+ ["New people met, last 90 days"],["Gatherings you initiated, last 90 days"]
+];
+
+const MODULES=[
+{id:"phys",code:"01",name:"PHYSICAL",
+ items:["I train on a written program and log every session.",
+ "I pass baseline capacity: 10 strict pull-ups, 40 push-ups, 5 km under 30 min.",
+ "My clothes fit the body I have now, not the one I had at 25.",
+ "I sleep 7+ hours on a fixed schedule, weekends included.",
+ "I have had bloodwork in the last 12 months and know my numbers.",
+ "Grooming is on a schedule: hair, skin, teeth, nails, scent.",
+ "My posture and gait read as confident on unstaged video."],
+ probes:["Which of these have you known needed fixing for over a year and not fixed?",
+ "What would a stranger conclude about your discipline from an unposed photograph taken right now?"]},
+
+{id:"fin",code:"02",name:"FINANCIAL",
+ items:["I know my exact net worth without looking it up for more than two minutes.",
+ "My income has increased in each of the last three years.",
+ "I move 20%+ of after-tax income to savings or investments automatically.",
+ "I hold six months of expenses in liquid reserves.",
+ "I carry no consumer debt above 8% interest.",
+ "I have income that does not require my presence.",
+ "My lifestyle costs less than 70% of my income."],
+ probes:["If your primary income stopped Monday, how many weeks until your life visibly changes?",
+ "Name your last three purchases over 200 units of currency. Which were bought for status rather than utility?",
+ "What is the highest figure you have ever asked for out loud? Why not higher?"]},
+
+{id:"prof",code:"03",name:"PROFESSIONAL CAPITAL",
+ items:["Three people who could hire or pay me would take my call this week.",
+ "I hold a skill that is scarce, verifiable, and priced by the market.",
+ "I produced work in the last 12 months I can show, not just describe.",
+ "I keep a written record of results with numbers attached.",
+ "My reputation precedes me in at least one specific room.",
+ "I have declined work that did not serve my direction.",
+ "Someone more accomplished than me has voluntarily invested time in my development."],
+ probes:["What is your one-sentence answer to “what do you do”, and does it earn a second sentence?",
+ "Who benefits from your success besides you? Men do business with men who create surplus for others.",
+ "What are you objectively in the top 10% at? If nothing, that is the finding."]},
+
+{id:"soc",code:"04",name:"SOCIAL CAPITAL",
+ items:["I have five relationships I have deliberately maintained for over five years.",
+ "I introduce people to each other, unprompted, at least monthly.",
+ "I host. People show up to things I organize.",
+ "I retain details about people and follow up on them without being asked.",
+ "I can hold a room for three minutes with a story that lands.",
+ "I have friends who will tell me I am wrong.",
+ "My presence raises the energy of a room rather than draining it."],
+ probes:["Who called you this month for something other than logistics?",
+ "Are you interesting, or merely available? List what you did in the last year that gives you something to talk about.",
+ "When did you last provide value to someone who could do nothing for you?"]},
+
+{id:"rom",code:"05",name:"ROMANTIC REALITY",
+ items:["I approached, asked out, or expressed interest without a broker, in the last 90 days.",
+ "I can absorb public rejection and continue my day unchanged.",
+ "I have a life a high-quality person would want access to, independent of them.",
+ "I set the pace and direction of dates rather than deferring.",
+ "I end relationships that are not working rather than waiting to be released.",
+ "I am attractive to the type of woman I want, not only the type who is available.",
+ "My interest is selective; I am drawn to character, not only appearance."],
+ probes:["Of your last five romantic interactions, how many did you initiate and how many did you drift into?",
+ "Name, in specifics rather than feelings, the gap between the standard of woman you want and the standard of man you currently are.",
+ "Are you seeking a woman, or seeking validation? The behaviours look identical from outside and feel nothing alike from inside.",
+ "If she saw your calendar for the last two weeks, would she see a life, or a man with time to fill?"]},
+
+{id:"time",code:"06",name:"TIME AND ATTENTION",
+ items:["My calendar and my stated priorities match.",
+ "I do focused work of 90+ uninterrupted minutes most days.",
+ "My phone does not own the first or last 30 minutes of my day.",
+ "I eliminated at least one recurring commitment this year that did not serve me.",
+ "My ratio of finished to abandoned projects exceeds 3:1.",
+ "I do not consume more content about improvement than I execute.",
+ "I know what I did with last Saturday."],
+ probes:["Multiply daily screen time by 365. That is the year you are spending. Is it worth what you are buying?",
+ "List every project started and abandoned in the last three years. What is the common cause?",
+ "If your 40-year-old self reviewed this week's calendar, what would he say?"]},
+
+{id:"char",code:"07",name:"CHARACTER AND REGULATION",
+ items:["I keep small promises to myself with no external accountability.",
+ "I do not become a different person when angry, tired, or drinking.",
+ "I apologize specifically and change behaviour rather than repeating the pattern.",
+ "I can sit with discomfort without reaching for a distraction.",
+ "I do not complain about circumstances I have declined to change.",
+ "I tell the truth where a lie would be easier.",
+ "My standards do not shift based on who is watching."],
+ probes:["What is the story you tell about why your life is not further along? Now state the version where you are fully responsible.",
+ "Who have you wronged and not made right?",
+ "What do you avoid because facing it would require admitting something about yourself?"]},
+
+{id:"env",code:"08",name:"ENVIRONMENT",
+ items:["My space would not embarrass me if someone I wanted to impress arrived unannounced.",
+ "The five people I spend the most time with move in a direction I respect.",
+ "My physical environment supports the goals: gym access, workspace, sleep quality.",
+ "I do not maintain relationships purely from history or obligation.",
+ "My inputs are chosen rather than fed to me.",
+ "I removed at least one person or habit this year that was costing me.",
+ "My home shows no unfinished business: broken things, unopened mail, unresolved clutter."],
+ probes:["Name the five people you spend the most time with. Average their ambition, their health, their finances. That average is your trajectory.",
+ "What sits in your space right now that a man you respect would not tolerate?"]}
+];
+
+const SESSIONS=[["d1","DAY 001 · BASELINE"],["d30","DAY 030 · RE-SCORE"],["d60","DAY 060 · RE-SCORE"]];
+let session="d1", data={}, baseData={};
+
+/* ============ RENDER ============ */
+function el(h){const d=document.createElement("div");d.innerHTML=h.trim();return d.firstElementChild}
+
+function build(){
+  const t=document.getElementById("tabs");
+  t.innerHTML=SESSIONS.map(([k,l])=>`<button class="tab" data-s="${k}">${l}</button>`).join("");
+  t.querySelectorAll(".tab").forEach(b=>b.onclick=()=>switchSession(b.dataset.s));
+
+  const app=document.getElementById("app");
+  let h="";
+
+  h+=`<section><div class="sechead"><span class="id">MODULE 00</span><h2>BASELINE TELEMETRY</h2>
+      <span class="dscore">RAW INPUT</span></div><div class="secbody">
+      <p class="note">Exact figures only. An estimate here is a lie with better manners.</p>
+      <table><thead><tr><th style="width:52%">METRIC</th><th>VALUE</th><th style="width:22%">MEASURED</th></tr></thead><tbody>`;
+  BASELINE.forEach((b,i)=>{
+    h+=`<tr><td class="metric">${b[0]}</td>
+        <td><input type="text" data-f="base.${i}.v" placeholder="—"></td>
+        <td><input type="date" data-f="base.${i}.d"></td></tr>`;
+  });
+  h+=`</tbody></table></div></section>`;
+
+  MODULES.forEach(m=>{
+    h+=`<section id="sec-${m.id}"><div class="sechead">
+        <span class="id">MODULE ${m.code}</span><h2>${m.name}</h2>
+        <span class="dscore">SCORE <b id="ds-${m.id}">00</b> / 35</span></div><div class="secbody">
+        <p class="note">1 = untrue of me · 3 = inconsistently true · 5 = consistently true for six months or longer. No evidence, score 1.</p>`;
+    m.items.forEach((it,i)=>{
+      h+=`<div class="item"><div class="txt"><span class="n">${String(i+1).padStart(2,"0")}</span>${it}</div>
+          <div class="scale" data-m="${m.id}" data-i="${i}">`;
+      for(let s=1;s<=5;s++) h+=`<button data-v="${s}">${s}</button>`;
+      h+=`</div></div>`;
+    });
+    h+=`<div class="probe"><div class="lbl">// DIRECT INTERROGATION</div>`;
+    m.probes.forEach((p,i)=>{
+      h+=`<div class="q"><p>${p}</p><textarea data-f="probe.${m.id}.${i}" placeholder="type response"></textarea></div>`;
+    });
+    h+=`</div></div></section>`;
+  });
+
+  h+=`<section><div class="sechead"><span class="id">MODULE 09</span><h2>COMPOSITE SCORECARD</h2>
+      <span class="dscore">AUTO</span></div><div class="secbody"><div id="card"></div>
+      <div class="total"><span>COMPOSITE <span class="big" id="tot">000</span> <span style="color:var(--p-dim)">/ 280</span></span>
+      <span class="delta" id="delta"></span></div>
+      <div class="band" id="band"></div></div></section>`;
+
+  h+=`<section><div class="sechead"><span class="id">MODULE 10</span><h2>CONSTRAINT ANALYSIS</h2>
+      <span class="dscore">AUTO</span></div><div class="secbody">
+      <div class="constraint" id="cons">Awaiting scores.</div>
+      <div class="q"><p>Highest-leverage action inside constraint one:</p><textarea data-f="cons.a1"></textarea></div>
+      <div class="q"><p>Highest-leverage action inside constraint two:</p><textarea data-f="cons.a2"></textarea></div>
+      <div class="q"><p>I will know they have moved when:</p><textarea data-f="cons.proof"></textarea></div>
+      </div></section>`;
+
+  h+=`<section><div class="sechead"><span class="id">MODULE 11</span><h2>EXTERNAL VERIFICATION</h2>
+      <span class="dscore">3 SOURCES</span></div><div class="secbody">
+      <p class="note">Self-assessment is the least reliable instrument available. Ask each source: "What is the one thing about me I am probably not seeing that is holding me back? Be direct; I will not argue." Record verbatim. Where all three converge on something you scored highly, they are right.</p>
+      <table><thead><tr><th style="width:26%">SOURCE</th><th>VERBATIM RESPONSE</th><th style="width:16%">MATCHED?</th></tr></thead><tbody>
+      ${["Man you respect, 5+ years","Woman who knows you, no romantic interest","Professional colleague"].map((s,i)=>
+      `<tr><td class="metric">${s}</td><td><input type="text" data-f="ext.${i}.r" placeholder="—"></td>
+       <td><input type="text" data-f="ext.${i}.m" placeholder="Y / N"></td></tr>`).join("")}
+      </tbody></table></div></section>`;
+
+  h+=`<section><div class="sechead"><span class="id">MODULE 12</span><h2>CLOSING DECLARATION</h2>
+      <span class="dscore">SIGN</span></div><div class="secbody decl">
+      <div class="q"><p>The thing I have been avoiding is:</p><textarea data-f="dec.avoid"></textarea></div>
+      <div class="q"><p>The lie I have been telling myself is:</p><textarea data-f="dec.lie"></textarea></div>
+      <div class="q"><p>By Day 060 the observable difference will be:</p><textarea data-f="dec.diff"></textarea></div>
+      <div class="sig"><div><label>SIGNED</label><input type="text" data-f="dec.sig"></div>
+      <div><label>DATE</label><input type="date" data-f="dec.date"></div></div>
+      </div></section>`;
+
+  app.innerHTML=h;
+
+  app.querySelectorAll(".scale button").forEach(b=>{
+    b.onclick=()=>{
+      const w=b.parentElement, k="score."+w.dataset.m+"."+w.dataset.i;
+      data[k] = (data[k]===+b.dataset.v) ? 0 : +b.dataset.v;
+      paint(); save();
+    };
+  });
+  app.querySelectorAll("[data-f]").forEach(f=>{
+    f.oninput=()=>{ data[f.dataset.f]=f.value; save(); };
+  });
+}
+
+function paint(){
+  document.querySelectorAll(".scale").forEach(w=>{
+    const v=data["score."+w.dataset.m+"."+w.dataset.i]||0;
+    w.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.v===v));
+  });
+  const rows=MODULES.map(m=>{
+    let s=0; for(let i=0;i<7;i++) s+=data["score."+m.id+"."+i]||0;
+    document.getElementById("ds-"+m.id).textContent=String(s).padStart(2,"0");
+    return {m,s,p:Math.round(s/35*100)};
+  });
+  const tot=rows.reduce((a,r)=>a+r.s,0), pct=Math.round(tot/280*100);
+
+  document.getElementById("card").innerHTML=
+    `<table><thead><tr><th style="width:32%">DOMAIN</th><th style="width:12%">SCORE</th>
+     <th style="width:10%">%</th><th>PROFILE</th></tr></thead><tbody>`+
+    rows.map(r=>`<tr><td class="metric">${r.m.code} ${r.m.name}</td><td>${String(r.s).padStart(2,"0")} / 35</td>
+     <td>${r.p}%</td><td><span class="bar"><i class="${r.p<40?'low':r.p<70?'mid':''}" style="width:${r.p}%"></i></span></td></tr>`).join("")+
+    `</tbody></table>`;
+
+  document.getElementById("tot").textContent=String(tot).padStart(3,"0");
+  document.getElementById("hdrScore").textContent=String(tot).padStart(3,"0");
+  document.getElementById("hdrPct").textContent=pct+"%";
+
+  let band,label;
+  if(tot===0){label="UNSCORED";band="No data. Score every item before reading anything into this."}
+  else if(tot<140){label="FOUNDATION";band="Foundation is the work. Do not attempt optimization; fix sleep, training, income, and time first."}
+  else if(tot<196){label="SCATTERED";band="Competent but scattered. Your problem is concentration, not capability."}
+  else if(tot<241){label="STRUCTURAL GAP";band="Strong across most domains with one or two structural weaknesses costing you disproportionately."}
+  else{label="CEILING-BOUND";band="Habits are no longer the limit. Ambition and environment now set your ceiling."}
+  document.getElementById("hdrBand").textContent=label;
+  document.getElementById("band").innerHTML=`<b>${label}</b><br>${band}`;
+
+  const d=document.getElementById("delta");
+  if(session!=="d1"){
+    let b=0; MODULES.forEach(m=>{for(let i=0;i<7;i++) b+=baseData["score."+m.id+"."+i]||0;});
+    const diff=tot-b;
+    d.textContent=b?`DELTA vs DAY 001: ${diff>=0?"+":""}${diff}`:"DELTA vs DAY 001: baseline empty";
+  } else d.textContent="BASELINE SESSION";
+
+  const ranked=[...rows].sort((a,b)=>a.p-b.p);
+  document.getElementById("cons").innerHTML= tot===0
+    ? "Awaiting scores."
+    : `BINDING CONSTRAINTS: <b>${ranked[0].m.name}</b> (${ranked[0].p}%) and <b>${ranked[1].m.name}</b> (${ranked[1].p}%).<br>
+       Gains anywhere else stay invisible until these two move. Allocate effort here first.`;
+}
+
+function hydrate(){
+  document.querySelectorAll("[data-f]").forEach(f=>{ f.value=data[f.dataset.f]||""; });
+  paint();
+}
+
+/* ============ PERSISTENCE ============ */
+let t=null;
+function save(){
+  clearTimeout(t);
+  const s=document.getElementById("saved"); s.textContent="WRITING…"; s.classList.add("flash");
+  t=setTimeout(async()=>{
+    await Store.set(KEY(session),JSON.stringify(data));
+    if(session==="d1") baseData={...data};
+    s.textContent="SAVED "+new Date().toLocaleTimeString();
+    setTimeout(()=>s.classList.remove("flash"),600);
+  },400);
+}
+async function load(s){
+  const raw=await Store.get(KEY(s));
+  return raw?JSON.parse(raw):{};
+}
+async function switchSession(s){
+  session=s;
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.s===s));
+  data=await load(s);
+  baseData=await load("d1");
+  hydrate();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+async function exportJSON(){
+  const out={};
+  for(const [k] of SESSIONS) out[k]=await load(k);
+  const b=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(b); a.download="shadow-assessment.json"; a.click();
+}
+function importJSON(inp){
+  const f=inp.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=async()=>{
+    try{
+      const o=JSON.parse(r.result);
+      for(const [k] of SESSIONS) if(o[k]) await Store.set(KEY(k),JSON.stringify(o[k]));
+      await switchSession(session);
+    }catch(e){ document.getElementById("saved").textContent="IMPORT FAILED"; }
+  };
+  r.readAsText(f); inp.value="";
+}
+async function wipe(){
+  if(!confirm("Erase the current session only. Continue?")) return;
+  data={}; await Store.set(KEY(session),"{}"); hydrate();
+}
+
+/* ============ BOOT ============ */
+function killBoot(){ const b=document.getElementById("boot"); if(b) b.remove(); }
+document.querySelectorAll("#boot .line").forEach(l=>{
+  setTimeout(()=>l.classList.add("on"), +l.dataset.d);
+});
+setTimeout(killBoot,2200);
+document.addEventListener("keydown",e=>{ if(e.key==="Enter") killBoot(); });
+
+build();
+switchSession("d1");
+</script>
+</body>
+</html>

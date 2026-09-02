@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolani Oyefule · Actor</title>
+<meta name="description" content="Tolani Oyefule — actor based in Philadelphia, PA. Reel, credits, and representation.">
+
+<!--
+  HOW TO PERSONALIZE THIS PAGE
+
+  1. Photos: create a folder named "images" next to this file and add:
+       images/headshot-primary.jpg    (hero headshot, portrait orientation)
+       images/headshot-secondary.jpg  (used in the About section)
+       images/gallery-1.jpg ... images/gallery-6.jpg  (gallery grid)
+     Until a file is added, each spot falls back to a styled monogram card,
+     so the page looks intentional even before photos are uploaded.
+
+  2. Text: search this file for "Add:" and replace each placeholder with
+     real information (training, credits, stats, representation, socials).
+
+  3. Reel: find the block marked "REEL EMBED" below and replace the
+     placeholder with a real YouTube or Vimeo <iframe>.
+
+  4. Credits: find the block marked "CREDITS TEMPLATE" below. Duplicate the
+     commented <tr> pattern for each real film, television, or theater
+     credit, then delete the empty-state row.
+-->
+
+<style>
+:root{
+  --bg:#faf7f2;
+  --bg-alt:#f1ebe0;
+  --panel:#ffffff;
+  --ink:#1c1a17;
+  --ink-soft:#5a5449;
+  --ink-faint:#8c8577;
+  --line:#e0d8c8;
+  --accent:#96652f;
+  --accent-dark:#6f4a20;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.eyebrow{
+  font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--accent-dark); font-weight:600; margin:0 0 10px;
+}
+h1,h2,h3{font-family:var(--serif); font-weight:400; margin:0}
+.section-title{font-size:clamp(26px,3.4vw,36px); margin-bottom:34px}
+
+/* ---------- NAV ---------- */
+header{
+  position:sticky; top:0; z-index:50; background:rgba(250,247,242,.92);
+  backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+}
+.navrow{display:flex; align-items:center; justify-content:space-between; padding:16px 0}
+.brandmark{font-family:var(--serif); font-size:19px; letter-spacing:.04em; text-decoration:none; color:var(--ink)}
+.brandmark b{color:var(--accent)}
+nav ul{list-style:none; display:flex; gap:28px; margin:0; padding:0}
+nav a{
+  text-decoration:none; font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--ink-soft); border-bottom:1px solid transparent; padding-bottom:3px;
+  transition:color .15s, border-color .15s;
+}
+nav a:hover{color:var(--accent-dark); border-color:var(--accent)}
+.nav-toggle-input{display:none}
+.nav-toggle-label{display:none; font-size:22px; cursor:pointer; line-height:1; color:var(--ink)}
+
+@media (max-width:760px){
+  nav{
+    display:none; position:absolute; left:0; right:0; top:100%;
+    background:var(--panel); border-bottom:1px solid var(--line);
+  }
+  nav ul{flex-direction:column; gap:0; padding:8px 24px 18px}
+  nav a{display:block; padding:11px 0; border-bottom:1px solid var(--line)}
+  nav a:hover{border-color:var(--line)}
+  .nav-toggle-label{display:block}
+  .nav-toggle-input:checked ~ nav{display:block}
+}
+
+/* ---------- HERO ---------- */
+.hero{padding:56px 0 64px}
+.hero-grid{display:grid; grid-template-columns:minmax(240px,340px) 1fr; gap:56px; align-items:center}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr; gap:32px}}
+
+.headshot-frame{
+  position:relative; width:100%; aspect-ratio:4/5; border-radius:2px;
+  overflow:hidden; box-shadow:0 18px 40px -18px rgba(28,26,23,.35);
+  border:1px solid var(--line);
+}
+.headshot-placeholder{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(150deg,#ede3d1,#f7f1e6 55%,#e9dcc4);
+}
+.headshot-placeholder span{
+  font-family:var(--serif); font-size:78px; color:var(--accent-dark); opacity:.55; letter-spacing:.02em;
+}
+.headshot-frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.headshot-caption{margin-top:10px; font-size:12px; color:var(--ink-faint); letter-spacing:.04em}
+
+.hero-copy .eyebrow{margin-bottom:14px}
+.hero-name{font-size:clamp(40px,6.4vw,64px); line-height:1.04; margin:0 0 12px}
+.hero-tagline{font-size:18px; color:var(--ink-soft); margin:0 0 20px; max-width:46ch}
+.tag-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px}
+.tag-row span{
+  font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-dark);
+  border:1px solid var(--line); background:var(--panel); padding:6px 12px; border-radius:999px;
+}
+.cta-row{display:flex; flex-wrap:wrap; gap:12px}
+.btn{
+  display:inline-block; font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+  text-decoration:none; padding:13px 24px; border-radius:2px; transition:transform .15s, background .15s, color .15s;
+}
+.btn.primary{background:var(--ink); color:#faf7f2}
+.btn.primary:hover{background:var(--accent-dark)}
+.btn.ghost{border:1px solid var(--ink); color:var(--ink)}
+.btn.ghost:hover{background:var(--ink); color:#faf7f2}
+
+/* ---------- SECTIONS ---------- */
+section{padding:64px 0}
+section.alt{background:var(--bg-alt)}
+.section-head{max-width:640px; margin-bottom:8px}
+.lede{color:var(--ink-soft); font-size:16px; max-width:60ch}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:56px; align-items:start}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr}}
+.about-copy p{font-size:16.5px; color:var(--ink-soft); margin:0 0 18px}
+.stat-card{background:var(--panel); border:1px solid var(--line); border-radius:3px; padding:22px 24px}
+.stat-card h3{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-dark); margin-bottom:14px}
+.stat-list{list-style:none; margin:0; padding:0}
+.stat-list li{
+  display:flex; justify-content:space-between; gap:12px; font-size:14px;
+  padding:9px 0; border-bottom:1px dotted var(--line);
+}
+.stat-list li:last-child{border-bottom:none}
+.stat-list .k{color:var(--ink-faint); letter-spacing:.03em}
+.stat-list .v{color:var(--ink); text-align:right}
+
+/* ---------- REEL ---------- */
+.reel-frame{
+  position:relative; width:100%; aspect-ratio:16/9; background:#161310;
+  border-radius:3px; overflow:hidden; border:1px solid var(--line);
+}
+.reel-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.reel-placeholder{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:#e8dfcd; gap:10px;
+}
+.play-icon{
+  width:56px; height:56px; border-radius:50%; border:1px solid rgba(232,223,205,.5);
+  display:flex; align-items:center; justify-content:center; font-size:18px;
+}
+.reel-placeholder p{margin:0; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:#c9bea3}
+
+/* ---------- CREDITS ---------- */
+.credit-block{margin-bottom:40px}
+.credit-block:last-child{margin-bottom:0}
+.credit-block h3{
+  font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-dark);
+  border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:4px;
+}
+table{width:100%; border-collapse:collapse}
+table td{padding:12px 4px; border-bottom:1px dotted var(--line); font-size:14.5px; vertical-align:top}
+table tr:last-child td{border-bottom:none}
+.credit-role{color:var(--ink-soft)}
+.credit-empty td{color:var(--ink-faint); font-style:italic; padding:16px 4px}
+
+.info-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:40px}
+@media (max-width:600px){.info-grid{grid-template-columns:1fr}}
+.info-grid h3{
+  font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-dark);
+  border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px;
+}
+.info-grid p{margin:0; color:var(--ink-soft); font-size:14.5px}
+
+/* ---------- GALLERY ---------- */
+.gallery-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+@media (max-width:700px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+.gallery-item{
+  position:relative; aspect-ratio:4/5; border-radius:2px; overflow:hidden;
+  border:1px solid var(--line);
+}
+.gallery-item .headshot-placeholder span{font-size:34px}
+.gallery-item img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+
+/* ---------- CONTACT ---------- */
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px}
+@media (max-width:700px){.contact-grid{grid-template-columns:1fr}}
+.contact-card{background:var(--panel); border:1px solid var(--line); border-radius:3px; padding:26px}
+.contact-card h3{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-dark); margin-bottom:14px}
+.contact-list{list-style:none; margin:0; padding:0}
+.contact-list li{padding:8px 0; font-size:14.5px; border-bottom:1px dotted var(--line)}
+.contact-list li:last-child{border-bottom:none}
+.contact-list .k{display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:2px}
+.contact-list a{text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line)}
+.contact-list a:hover{border-color:var(--accent)}
+
+footer{border-top:1px solid var(--line); padding:26px 0; text-align:center; color:var(--ink-faint); font-size:12px; letter-spacing:.06em}
+
+@media print{
+  header, .cta-row, .reel-frame{display:none}
+  body{background:#fff}
+  section{padding:20px 0; break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap navrow">
+    <a class="brandmark" href="#top">Tolani <b>Oyefule</b></a>
+    <input type="checkbox" id="navToggle" class="nav-toggle-input">
+    <label for="navToggle" class="nav-toggle-label">&#9776;</label>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reel">Reel</a></li>
+        <li><a href="#credits">Credits</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="headshot-frame">
+          <div class="headshot-placeholder"><span>TO</span></div>
+          <img src="images/headshot-primary.jpg" alt="Tolani Oyefule headshot"
+               onerror="this.style.display='none'">
+        </div>
+        <p class="headshot-caption">Photo credit: Add photographer name</p>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">Actor</p>
+        <h1 class="hero-name">Tolani Oyefule</h1>
+        <p class="hero-tagline">Based in Philadelphia, PA. Working across film, television, and theater.</p>
+        <div class="tag-row">
+          <span>Film</span>
+          <span>Television</span>
+          <span>Theater</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="#reel">Watch Reel</a>
+          <a class="btn ghost" href="#credits">View Credits</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">About</p>
+        <h2 class="section-title">Biography</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>Tolani Oyefule is an actor based in Philadelphia, Pennsylvania, working across film, television, and stage.</p>
+          <p>Add: two to three sentences on training, approach to character work, and the kind of stories that draw you in.</p>
+          <p>Add: a personal detail, an interest, or a discipline that shapes your work off camera.</p>
+        </div>
+        <div class="stat-card">
+          <h3>Quick Facts</h3>
+          <ul class="stat-list">
+            <li><span class="k">Based In</span><span class="v">Philadelphia, PA</span></li>
+            <li><span class="k">Playing Age</span><span class="v">Add</span></li>
+            <li><span class="k">Height</span><span class="v">Add</span></li>
+            <li><span class="k">Hair</span><span class="v">Add</span></li>
+            <li><span class="k">Eyes</span><span class="v">Add</span></li>
+            <li><span class="k">Union</span><span class="v">Add</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REEL ================= -->
+  <section id="reel">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Reel</p>
+        <h2 class="section-title">Demo Reel</h2>
+        <p class="lede">A short, current reel that leads with the strongest material first.</p>
+      </div>
+
+      <!-- REEL EMBED: replace the placeholder below with a real iframe, e.g.
+      <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Tolani Oyefule Demo Reel"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+      -->
+      <div class="reel-frame">
+        <div class="reel-placeholder">
+          <div class="play-icon">&#9658;</div>
+          <p>Reel coming soon</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREDITS ================= -->
+  <section id="credits" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Resume</p>
+        <h2 class="section-title">Credits</h2>
+      </div>
+
+      <!-- CREDITS TEMPLATE: duplicate a row like the one below for each
+      real credit, then delete the .credit-empty row in that block.
+      <tr><td>Production Title</td><td class="credit-role">Role</td><td>Director / Company</td></tr>
+      -->
+
+      <div class="credit-block">
+        <h3>Film</h3>
+        <table><tbody>
+          <tr class="credit-empty"><td colspan="3">Selected film work in progress. Full list available on request.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="credit-block">
+        <h3>Television</h3>
+        <table><tbody>
+          <tr class="credit-empty"><td colspan="3">Selected television work in progress. Full list available on request.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="credit-block">
+        <h3>Theater</h3>
+        <table><tbody>
+          <tr class="credit-empty"><td colspan="3">Selected theater work in progress. Full list available on request.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="info-grid">
+        <div>
+          <h3>Training</h3>
+          <p>Add: schools, coaches, studios, and workshops.</p>
+        </div>
+        <div>
+          <h3>Special Skills</h3>
+          <p>Add: accents and dialects, sports, music, dance, languages, licenses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Gallery</p>
+        <h2 class="section-title">Photos</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item"><div class="headshot-placeholder"><span>TO</span></div>
+          <img src="images/gallery-1.jpg" alt="Tolani Oyefule, photo 1" onerror="this.style.display='none'"></div>
+        <div class="gallery-item"><div class="headshot-placeholder"><span>TO</span></div>
+          <img src="images/gallery-2.jpg" alt="Tolani Oyefule, photo 2" onerror="this.style.display='none'"></div>
+        <div class="gallery-item"><div class="headshot-placeholder"><span>TO</span></div>
+          <img src="images/gallery-3.jpg" alt="Tolani Oyefule, photo 3" onerror="this.style.display='none'"></div>
+        <div class="gallery-item"><div class="headshot-placeholder"><span>TO</span></div>
+          <img src="images/gallery-4.jpg" alt="Tolani Oyefule, photo 4" onerror="this.style.display='none'"></div>
+        <div class="gallery-item"><div class="headshot-placeholder"><span>TO</span></div>
+          <img src="images/gallery-5.jpg" alt="Tolani Oyefule, photo 5" onerror="this.style.display='none'"></div>
+        <div class="gallery-item"><div class="headshot-placeholder"><span>TO</span></div>
+          <img src="images/gallery-6.jpg" alt="Tolani Oyefule, photo 6" onerror="this.style.display='none'"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2 class="section-title">Get in Touch</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Direct</h3>
+          <ul class="contact-list">
+            <li><span class="k">Email</span><a href="mailto:tolani.oyefule@gmail.com">tolani.oyefule@gmail.com</a></li>
+            <li><span class="k">Location</span><span>Philadelphia, PA</span></li>
+          </ul>
+        </div>
+        <div class="contact-card">
+          <h3>Representation &amp; Socials</h3>
+          <ul class="contact-list">
+            <li><span class="k">Agency</span><span>Add: agency name and agent contact</span></li>
+            <li><span class="k">Instagram</span><span>Add: handle</span></li>
+            <li><span class="k">IMDb</span><span>Add: profile link</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>&copy; 2026 Tolani Oyefule. All rights reserved.</footer>
+
+</body>
+</html>
